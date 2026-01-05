@@ -1,0 +1,19 @@
+<h1>Edit Application</h1>
+
+<form action="/update_application" method="post">
+    <input type="hidden" name="j_id" value="<%= info[0].j_id %>"><br><br>
+    Applicant Name: <input type="text" name="new_applicant_name" value="<%= info[0].applicant_name %>"><br><br>
+    Position: <input type="text" name="new_position" value="<%= info[0].position %>"><br><br>
+    Application Date: <input type="date" name="new_application_date" value="<%= info[0].application_date.toISOString().split('T')[0] %>"><br><br>
+    Status:
+    <select name="new_status">
+        <option <%= info[0].status === 'Pending' ? 'selected' : '' %>>Pending</option>
+        <option <%= info[0].status === 'Reviewed' ? 'selected' : '' %>>Reviewed</option>
+        <option <%= info[0].status === 'Interview Scheduled' ? 'selected' : '' %>>Interview Scheduled</option>
+        <option <%= info[0].status === 'Accepted' ? 'selected' : '' %>>Accepted</option>
+        <option <%= info[0].status === 'Rejected' ? 'selected' : '' %>>Rejected</option>
+    </select><br><br>
+    Remarks:<br>
+    <textarea name="new_remarks" rows="4" cols="50"><%= info[0].remarks %></textarea><br><br>
+    <button>Update Application</button>
+</form>

@@ -1,0 +1,27 @@
+<h1>Job Applications List</h1>
+
+<table border="1" width="100%">
+    <tr>
+        <th>Action</th>
+        <th>Sr No</th>
+        <th>Applicant Name</th>
+        <th>Position</th>
+        <th>Application Date</th>
+        <th>Status</th>
+        <th>Remarks</th>
+    </tr>
+    <% for (var i = 0; i < applications.length; i++) { %>
+        <tr>
+            <td>
+                <a href="/edit_application/<%= applications[i].j_id %>">Edit</a>
+                <a href="/delete_application/<%= applications[i].j_id %>" onclick="return confirm('Are you sure?');">Delete</a>
+            </td>
+            <td><%= i + 1 %></td>
+            <td><%= applications[i].applicant_name %></td>
+            <td><%= applications[i].position %></td>
+            <td><%= applications[i].application_date.toISOString().split("T")[0] %></td>
+            <td><%= applications[i].status %></td>
+            <td><%= applications[i].remarks %></td>
+        </tr>
+    <% } %>
+</table>

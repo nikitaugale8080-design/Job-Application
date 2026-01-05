@@ -1,0 +1,18 @@
+<h1>Add Job Application</h1>
+
+<form action="/save_application" method="post">
+    Applicant Name: <input type="text" name="applicant_name" required><br><br>
+    Position: <input type="text" name="position" required><br><br>
+    Application Date: <input type="date" name="application_date" required><br><br>
+    Status:
+    <select name="status" required>
+        <option value="Pending">Pending</option>
+        <option value="Reviewed">Reviewed</option>
+        <option value="Interview Scheduled">Interview Scheduled</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Rejected">Rejected</option>
+    </select><br><br>
+    Remarks:<br>
+    <textarea name="remarks" rows="4" cols="50"></textarea><br><br>
+    <button>Save Application</button>
+</form>
